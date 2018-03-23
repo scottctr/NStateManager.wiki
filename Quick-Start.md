@@ -122,14 +122,13 @@ _stateMachine.ConfigureState(SaleState.Open)
   .AddTransition(SaleEvent.Pay, SaleState.ChangeDue, sale => sale.Balance < 0, "Open2ChangeDue", priority: 1)
   .AddTransition(SaleEvent.Pay, SaleState.Complete, sale => Math.Abs(sale.Balance) < .005, "Open2Complete", priority: 2);
 ```
-We've introduced a lot of stuff here, so let's break it down.
+We've introduced a lot of stuff here that we'll breakdown, but first I want to highlight a key state management concept first --  _state and behavior must be interwoven for proper execution of either of them_. In other words, state is a result of behavior and behavior is frequently based on current state. Because of this, you'll see that configuring a state includes defining the action to take when a trigger occurs (**trigger action**) and when to **transition** to a new state.
+
 `ConfigureState` is how you add a new state to the state machine. The call to `ConfigureState` returns an implementation of an `IStateConfiguration` that's used to configure the new state. You'll also notice that each `IStateConfiguration` method returns the same state configuration object to provide a fluent interface.
 
+`AddTriggerAction` tells the state machine what action to perform when an event occurs. In the first case above, we define how to handle adding a new item to the sale. `SaleEvent.AddItem` is the trigger for adding an item. We're using a lambda expression as the action to take each time the `SaleEvent.AddItem` trigger occurs while the sale is in the `Open` state. Also note that this call to `AddTriggerAction` includes an optional type argument (`TRequest`) of `SaleItem`. Including the type argument requires that calls to `StateMachine.FireTrigger` for the AddItem event include an instance of a `SaleItem` and also makes that instance of the `SaleItem` available to the action defined here.
 
-
-`AddTriggerAction` tells the state machine what action to perform when an event occurs. In the first case above, 
-1. When initiating the addition of an item to the sale, it's added to the sale and a summary is printed. We use `AddTriggerAction` overload with a `TRequest` so we can specify that a SaleItem is required to process this trigger action.
-2. When initiating a payment, it's added to the sale and a summary is printed. A Payment is requierd to process this trigger action.
+The second call to `AddTriggerAction` defines how to handle adding a payment and follows the same pattern as the first one.
 
 `AddTransition` defines when to transition to a new state. Our example transitions from Open to Complete if the payment causes the sale's balance to go to 0.
 
