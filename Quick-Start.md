@@ -126,20 +126,27 @@ We've introduced a lot of stuff here that we'll break down, but I want to highli
 
 `ConfigureState` is how you add a new state to the state machine. The call to `ConfigureState` returns an implementation of an `IStateConfiguration` that's used to configure the new state. You'll also notice that each `IStateConfiguration` method returns the same state configuration object to provide a fluent interface.
 
-`AddTriggerAction` tells the state machine what action to perform when an event occurs. In the first case above, we define how to handle adding a new item to the sale. `SaleEvent.AddItem` is the trigger for adding an item. We're using a lambda expression as the action to take each time the `SaleEvent.AddItem` trigger occurs while the sale is in the `Open` state. Also note that this call to `AddTriggerAction` includes an optional type argument (`TRequest`) of `SaleItem`. Including the type argument requires that calls to `StateMachine.FireTrigger` for the AddItem event include an instance of a `SaleItem` and also makes that instance of the `SaleItem` available to the action defined here.
+`AddTriggerAction` tells the state machine what action to perform when a trigger occurs. In the first case above, we define how to handle adding a new item to the sale. `SaleEvent.AddItem` is the trigger for adding an item. We're using a lambda expression as the action to take each time the trigger occurs. Also note that this call to `AddTriggerAction` includes an optional type argument (`TRequest`) of `SaleItem`. Including the type argument requires that later calls to `StateMachine.FireTrigger` for the AddItem event include an instance of a `SaleItem` and also makes that instance of the `SaleItem` available to the action defined here.
 
-The second call to `AddTriggerAction` defines how to handle adding a payment and follows the same pattern as the first one.
+The second call to `AddTriggerAction` defines how to handle adding a payment and follows the same pattern as the first one so nothing new here.
 
-`AddTransition` defines when to transition to a new state. Our example transitions from Open to Complete if the payment causes the sale's balance to go to 0.
+`AddTransition` defines when to transition to a new state. The first call to `AddTransition` says that when the `SaleEvent.Pay` trigger occurs, the sale should transition to the `ChangeDue` state _if the balance is now less than 0_ (meaning the customer over paid). **Open2ChangeDue** is the name for this transition and **1** is the priority for this transition. More on priority in a moment.
 
-We used `StateConfiguration.AddTriggerAction` on the Open state so the `action` will only occur for the AddItem and Pay events if the sale is in the Open state. Use `StateMachine.AddTriggerAction` to execute an actions across all states. In a latter version, we'll have a trigger action to cancel a sale, which will be on the `StateMachine` and not include a `TRequest`.
+The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `ChangeDue` if the balance becomes 0. The name of this transition is **Open2Complete** and the **priority** is 2. Ideally the transition conditions are all mutually exclusive, but NStateManager test the transition conditions in priority as a safety net. It's also important to note that the transition conditions are evaluated after all of the trigger actions.
 
-That does it for the Open state, so let's consider the Complete state. Complete is the final state in this version, so there's nothing to configure. We don't want to take any further actions or transition to any other states. For completeness and to see another feature, let's print a message when a sale enters the Complete state.
+That does it for the Open state so let's look at the ChangeDue state.
 ```C#
-_stateMachine.ConfigureState(SaleState.Complete).AddEntryAction(_ => Output.WriteLine("Sale is complete"));
+_stateMachine.ConfigureState(SaleState.ChangeDue)
+  .AddTriggerAction<Payment>(SaleEvent.ChangeGiven, (sale, payment) =>
+    {
+       sale.ReturnChange();
+       Output.WriteLine($"Returning change of {payment.Amount:C}. {getSaleStatus(sale)}");
+    })
+  .AddTransition(SaleEvent.ChangeGiven, SaleState.Complete);
 ```
+Hopefully, this looks somewhat familiar after walking through the Open state, but I will highlight a couple of things. Since the only action allowed in the ChangeDue state is `ChangeGiven`, we only have 1 trigger action and 1 transition. The trigger action follows the same pattern as the first 2 we looked at, but I have cheated here and used the Payment class to represent the change details. Since the Payment will have a negative amount, the math works and keeps things a bit simpler for example purposes.
 
-`AddEntryAction` allows you to define an action to take when an object enters a state. Here, we're just printing a message to confirm the sale made it to the Complete state. 
+The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't have a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given. This is because I've coded the change logic to always return the exact amount due.
 
 ## Use the configured StateMachine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
