@@ -1,56 +1,133 @@
-Let's create a state machine to manage a sale of a simple point-of-sale (POS) system. Here are our requirements:
+Let's create a state machine to manage a sale from a simple point-of-sale (POS) system. Here are our requirements:
+
+![POSv1](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/POSv2.png)
+
 1. Sales start in an Open state and stay there as items are added
-2. When a payment is made, the state will change to 
+2. When a payment is made, the state may
+   * stay in Open if the amount is less than the balance
+   * move to Complete if the amount is equal to the balance
+   * move to ChangeDue if the amount is greater than the balance
+3. When change is given the state moves from ChangeDue to Complete
 
- We'll start simple and add in some complexity as we go. Not all details will be included here, but you can get the complete solution in the [Sale.Console example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console).
+## Preliminaries
+Before setting up the state machine, we need to get a few things in place first
+1. Classes to represent our business entities: sale, sale item, and payment.
+2. Something to represent each of the sale's states. 
+3. Something to represent a sale's trigger events.
 
-In the first version of our POS, we'll only be able to add items to our sale and pay for them. Sales will start in an Open state and then move to a Complete state once fully paid for.
-
-![POSv1](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/POSv1.png)
-
-You can use any IComparable to represent your states, but we'll use an enum for this example.
+### Sale classes
+Here are some simple sale, sale item, and payment classes that will meet our needs. Feel free to just copy them to your own solution.
 ```C#
-public enum SaleState { Open, Complete }
+public class Sale
+{
+    public double Balance { get; private set; }
+    public List<SaleItem> Items { get; } = new List<SaleItem>();
+    public List<Payment> Payments { get; } = new List<Payment>();
+    public SaleState State { get; set; }
+    public int SaleID { get; }
+
+    public Sale(int saleID)
+    {
+       SaleID = saleID;
+    }
+
+    public void AddItem(SaleItem item)
+    {
+       Items.Add(item);
+       updateBalance();
+    }
+
+    public void AddPayment(Payment payment)
+    {
+       Payments.Add(payment);
+       updateBalance();
+    }
+
+    public void ReturnChange()
+    {
+        AddPayment(new Payment(Balance));
+    }
+
+    private void updateBalance()
+    {
+        Balance = Items.Sum(item => item.Price) - Payments.Sum(payment => payment.Amount);
+    }
+}
+
+public class SaleItem
+{
+    public string Name { get; }
+    public double Price { get; }
+
+    public SaleItem(string name, double price)
+    {
+        Name = name;
+        Price = price;
+    }
+}
+
+public class Payment
+{
+    public double Amount { get; }
+
+    public Payment(double amount)
+    {
+        Amount = amount;
+    }
+}
 ```
-
-The state machine needs to be involved in the actions that can affect the state of the object being managed. NStateManager calls the actions that may affect state *Triggers* _(I actually interchange the words event and trigger frequently to mean the same thing)_. A *Trigger Action* is an action you configure so the state machine can execute it each time the trigger event occurs. You'll see how the triggers, trigger actions, and state changes tie together as we work through the example.
-
-Since the system only allows adding items to the sale and paying, we'll use an enum to represent those events.
+### States
+You can use any IComparable class to represent your states, but we'll use an enum.
 ```C#
-public enum SaleEvent { AddItem, Pay }
+public enum SaleState { Open, ChangeDue, Complete }
 ```
+### Triggers
+NStateManager calls the actions that may affect state **Triggers** _(I actually interchange the words *event* and *trigger* frequently to mean the same thing)_. Triggers can be virtually any type of class, but we'll use another enum.
+```C#
+public enum SaleEvent { AddItem, Pay, ChangeGiven }
+```
+## State Machine
+With the preliminaries out of the way, let's look at how to define and configure a state machine.
 
-## Create and configure a StateMachine 
-With the states and events defined, we can create and configure our state machine.
+### Defining the StateMachine 
+Let's define our state machine and explore the various pieces.
 ```C#
 _stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
-  stateAccessor: (sale) => sale.State
-  ,stateMutator: (sale, state) => sale.State = state);
+  stateAccessor: (sale) => sale.State,
+  stateMutator: (sale, state) => sale.State = state);
 ```
+First, notice the 3 generic types defined with our `StateMachine`
+1. **Sale** (`T`) is the type of object being managed.
+2. **SaleState** (`TState`) is the IComparable type used for the possible states.
+3. **SaleEvent** (`TTrigger`) is the type used for the triggers (i.e. events) that can lead to a change in state.
 
-Notice the 3 generic types defined with our `StateMachine`
-1. [Sale](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/Sale.cs) (`T`) is the type of objects being managed
-2. SaleState (`TState`) is the type used for the possible states. (NOTE: Must be IComparable)
-3. SaleEvent (`TTrigger`) is the type used for the triggers (i.e. events) that can lead to a change in state.
-
-There are 2 parameters required by the constructor:
+Second, you see there are 2 parameters required by the constructor:
 - `stateAccessor` is a function to get the current state of an object
 - `stateMutator` is an action to set the state when it's updated
 
 ### Configure states
-Now that we have a state machine, let's configure it -- starting with the Open state.
+Now that we've created the state machine, let's configure it -- starting with the Open state.
 ```C#
 _stateMachine.ConfigureState(SaleState.Open)
-  .AddTriggerAction<SaleItem>(SaleEvent.AddItem, (sale, saleItem) => {
-      sale.AddItem(saleItem);
-      Output.WriteLine($"{saleItem.Name} added for {saleItem.Price:C}. Balance {sale.Balance:C}"); })
-  .AddTriggerAction<Payment>(SaleEvent.Pay, (sale, payment) => {
-      sale.AddPayment(payment);
-      Output.WriteLine($"Payment of {payment.Amount:C} added. Balance {sale.Balance:C}"); })
-  .AddTransition(SaleEvent.Pay, SaleState.Complete, sale => sale.Balance == 0);
+  .AddTriggerAction<SaleItem>(SaleEvent.AddItem, (sale, saleItem) =>
+    {
+        sale.AddItem(saleItem);
+        Output.WriteLine($"Adding {saleItem.Name} for {saleItem.Price:C}. {getSaleStatus(sale)}");
+    })
+  .AddTriggerAction<Payment>(SaleEvent.Pay, (sale, payment) =>
+    {
+       sale.AddPayment(payment);
+       Output.WriteLine($"Adding payment of {payment.Amount:C}. {getSaleStatus(sale)}");
+    })
+  .AddTransition(SaleEvent.Pay, SaleState.ChangeDue, sale => sale.Balance < 0, "Open2ChangeDue", priority: 1)
+  .AddTransition(SaleEvent.Pay, SaleState.Complete, sale => Math.Abs(sale.Balance) < .005, "Open2Complete", priority: 2);
 ```
+We've introduced a lot of stuff here, so let's break it down.
+`ConfigureState` is how you add a new state to the state machine. The call to `ConfigureState` returns an implementation of an `IStateConfiguration` that's used to configure the new state. You'll also notice that each `IStateConfiguration` method returns the same state configuration object to provide a fluent interface.
 
-`AddTriggerAction` tells the state machine what action to perform when an event occurs.
+
+
+`AddTriggerAction` tells the state machine what action to perform when an event occurs. In the first case above, 
 1. When initiating the addition of an item to the sale, it's added to the sale and a summary is printed. We use `AddTriggerAction` overload with a `TRequest` so we can specify that a SaleItem is required to process this trigger action.
 2. When initiating a payment, it's added to the sale and a summary is printed. A Payment is requierd to process this trigger action.
 
@@ -105,3 +182,5 @@ The output confirms our configuration was correct:
 1. Added a Soda and chips to give us a balance of $2.00
 2. Made a payment of $2.00 to bring the balance $0
 3. Sale state transitioned to the Complete state
+
+Not all details will be included here, but you can get the complete solution in the [Sale.Console example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console).
