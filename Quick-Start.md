@@ -1,4 +1,8 @@
-Let's start working through an example and see how well we're aligning to our goals. Our example will be managing the Sale component of a point-of-sale (POS) system used by grocery stores, fuel stations, restaurants -- virtually any sales environment. We'll start simple and add in some complexity as we go. Not all details will be included here, but you can get the complete solution in the [Sale.Console example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console).
+Let's create a state machine to manage a sale of a simple point-of-sale (POS) system. Here are our requirements:
+1. Sales start in an Open state and stay there as items are added
+2. When a payment is made, the state will change to 
+
+ We'll start simple and add in some complexity as we go. Not all details will be included here, but you can get the complete solution in the [Sale.Console example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console).
 
 In the first version of our POS, we'll only be able to add items to our sale and pay for them. Sales will start in an Open state and then move to a Complete state once fully paid for.
 
@@ -9,7 +13,7 @@ You can use any IComparable to represent your states, but we'll use an enum for 
 public enum SaleState { Open, Complete }
 ```
 
-The state machine needs to be involved in the actions that can affect the state of the object being managed. NStateManager calls the actions that may affect state *Triggers*. A *Trigger Action* is an action you configure so the state machine can execute it each time the trigger event occurs. You'll see how the triggers, trigger actions, and state changes tie together as we work through the example.
+The state machine needs to be involved in the actions that can affect the state of the object being managed. NStateManager calls the actions that may affect state *Triggers* _(I actually interchange the words event and trigger frequently to mean the same thing)_. A *Trigger Action* is an action you configure so the state machine can execute it each time the trigger event occurs. You'll see how the triggers, trigger actions, and state changes tie together as we work through the example.
 
 Since the system only allows adding items to the sale and paying, we'll use an enum to represent those events.
 ```C#
