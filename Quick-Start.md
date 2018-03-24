@@ -151,6 +151,8 @@ Hopefully, this looks somewhat familiar after walking through the Open state, bu
 
 The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't include a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given. This is because I've coded the change logic to always return the exact amount due.
 
+Side Note: We're only using simple transitions in this example. Take some time to explore the other transition options to see how to be meet your own requirements.
+
 We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
 ### State Machine vs. State Configuration
@@ -161,7 +163,7 @@ _stateMachine.RegisterOnTransitionedEvent((sale, transitionDetails)
 ```
 The action for `RegisterOnTransitionedEvent` provides the context (i.e Sale in our case) and the details of the transition that caused the state to transition.
 
-I'll also mention another area where there's a choice between using the StateMachine or State functionality is with trigger actions. StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
+I'll also mention another area where there's a choice between using the StateMachine and State functionality -- trigger actions. StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
 
 ## Use the configured StateMachine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
