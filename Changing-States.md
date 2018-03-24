@@ -20,11 +20,12 @@ In many cases, you'll need to check some condition before allowing the state to 
 ```C#
 .AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete, condition: sale.Balance == 0);
 ```
-
 ## Other optional parameters
 `AddTransition` includes a couple more additional parameters.
-* **name** is any name you want to assign to the transition. The name is included with the `StateTransitionResult` that's returned from `StateMachine.FireTrigger` and in the `StateMachine.RegisterOnTransitionedAction` action. Knowing this can be important when there are multiple transitions with the same `toState`.
-* **priority** determines the order in which transitions should be executed within each state configuration. Priority isn't required because the transition conditions should all be mutually exclusive, but it's available as a safety net since NStateManager executes the transitions sequentially and stops when the first one is successful. You may also be able to prioritize your transitions to increase performance if you give the most likely transitions a lower priority and the most expensive transitions a higher priority.
+### Name
+**name** is any name you want to assign to the transition. The name is included with the `StateTransitionResult` that's returned from `StateMachine.FireTrigger` and in the `StateMachine.RegisterOnTransitionedAction` action. Knowing this can be important when there are multiple transitions with the same `toState`.
+### Priority
+**priority** determines the order in which transitions should be executed within each state configuration. Priority isn't required because the transition conditions should all be mutually exclusive, but it's available as a safety net since NStateManager executes the transitions sequentially and stops when the first one is successful. You may also be able to prioritize your transitions to increase performance if you give the most likely transitions a lower priority and the most expensive transitions a higher priority.
 
 ## Automatic state transitions
 There are a couple of scenarios where you may want state to change that doesn't require a new trigger event.
@@ -46,7 +47,10 @@ _stateMachine.ConfigureState(SaleState.CardProcessing)
   .AddAutoTransition(toState: SaleState.Complete, condition: sale => sale.Balance == 0)
   .AddAutoTransition(toState: SaleState.Open, condition: sale => sale.Balance != 0);
 ```
-The key here is that after the CardProcessing state's EntryAction completes, the state will automatically be transitioned to Complete or Open depending on if the card processing was successful and the balance went to 0.
+The key here is that after the CardProcessing state's EntryAction completes, the state will automatically be transitioned to Complete or Open depending on if the card processing was successful and the balance went to 0. Those automatic transitions are defined with the calls to `IStateConfiguration.AddAutoTransition`.
+### Automatic state fallback
+ladkjfdljfd
+
 
 * Dynamically determine the next state
 * final states
