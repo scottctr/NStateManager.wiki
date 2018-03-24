@@ -12,7 +12,7 @@ Let's jump in. Here are the requirements for managing our sales:
 3. When change is given the state moves from ChangeDue to Complete
 4. Log a message each time a sale changes state.
 
-Side note: You should stop and consider how you would implement these requirements before learning how to accomplish them with NStateManager. These requirements are actually very simple to implement, but keep in mind that these requirements are for a simple POS system. Obviously, they would change and grow quickly for a production system. How well would your solution adapt to [these quickly changing requirements](https://github.com/scottctr/NStateManager/wiki/Quick-Start#next)? 
+Side note: Stop and consider how you would implement these requirements before learning how to accomplish them with NStateManager. These requirements are simple to implement, but keep in mind that they are for a simple POS system, possibly just a POC. Obviously, they would change and grow quickly for a production system. How well would your solution adapt to [quickly changing requirements](https://github.com/scottctr/NStateManager/wiki/Quick-Start#next)? This is when you'll be thankful you're using NStateManager! :-)
 
 ## Preliminaries
 Before setting up the state machine, we need to get a few things in place first
