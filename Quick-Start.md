@@ -123,8 +123,8 @@ _stateMachine.ConfigureState(SaleState.Open)
        sale.AddPayment(payment);
        Output.WriteLine($"Adding payment of {payment.Amount:C}. {getSaleStatus(sale)}");
     })
-  .AddTransition(SaleEvent.Pay, SaleState.ChangeDue, sale => sale.Balance < 0, "Open2ChangeDue", priority: 1)
-  .AddTransition(SaleEvent.Pay, SaleState.Complete, sale => Math.Abs(sale.Balance) < .005, "Open2Complete", priority: 2);
+  .AddTransition(SaleEvent.Pay, SaleState.ChangeDue, condition: sale => sale.Balance < 0, name: "Open2ChangeDue", priority: 1)
+  .AddTransition(SaleEvent.Pay, SaleState.Complete, condition: sale => Math.Abs(sale.Balance) < .005, name: "Open2Complete", priority: 2);
 ```
 `ConfigureState` adds a new state to the state machine and returns an implementation of an `IStateConfiguration` that's used to configure the new state. You'll also notice that each `IStateConfiguration` method returns the same state configuration object to provide a fluent interface.
 
@@ -132,9 +132,9 @@ _stateMachine.ConfigureState(SaleState.Open)
 
 The second call to `AddTriggerAction` defines how to handle adding a payment and follows the same pattern as the first one, so nothing new here.
 
-`AddTransition` defines when to transition to a new state. The first call to `AddTransition` says that when the `SaleEvent.Pay` trigger occurs, the sale should transition to the `ChangeDue` state if the condition is met -- balance is now less than 0 (meaning the customer over paid). "Open2ChangeDue" is the name for this transition and "1" is the priority for this transition. More on priority in a moment.
+`AddTransition` defines when to transition to a new state. The first call to `AddTransition` says that when the `SaleEvent.Pay` trigger occurs, the sale should transition to the `ChangeDue` state if the `condition` is met -- _balance is now less than 0_. "Open2ChangeDue" is the `name` for this transition and "1" is the `priority` for this transition. More on `priority` in a moment.
 
-The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `ChangeDue` if its condition is met -- the balance becomes 0. The name of this transition is "Open2Complete" and the **priority** is "2". Ideally the transition conditions are all mutually exclusive, but NStateManager attempts the transitions in priority as a safety net. It's also important to note that the transition conditions are evaluated after all of the trigger actions.
+The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `ChangeDue` if its `condition` is met -- _the balance becomes 0_. The `name` of this transition is "Open2Complete" and the `priority` is "2". Ideally the transition conditions are all mutually exclusive, but NStateManager attempts the transitions in priority as a safety net. It's also important to note that the transition conditions are evaluated after all of the trigger actions.
 
 That does it for the Open state so let's look at the ChangeDue state.
 ```C#
