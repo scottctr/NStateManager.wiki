@@ -34,13 +34,17 @@ Sticking with our sales example, we could have a CardProcessing state that autom
 public enum SaleEvent { AddItem, CashPayment, CardPayment, ChangeGiven }
 public enum SaleState { Open, CardProcessing, ChangeDue, Complete }
 
+//Configure the Open state to transition to the CardProcessing state when a CardPayment is received
 _stateMachine.ConfigureState(SaleState.Open)
-  .AddTriggerAction<CardPayment>(SaleEvent.AddItem, (sale, cardPayment) => /* send to processor */ })
-  .AddTransition(trigger: SaleEvent.CardPayment, toState: SaleState.CardProcessing);
+  .AddTransition<CardPayment>(trigger: SaleEvent.CardPayment, toState: SaleState.CardProcessing);
 
+//Configure the CardProcessing state to send the card payment to the processor and then transition to
+//...Complete state if the card payment was successful and Balance is now 0
+//...back to Open state if card payment wasn't success
 _stateMachine.ConfigureState(SaleState.CardProcessing)
-  .AddAutoTransition(toState: SaleState.Complete, condition: sale => sale.Balance == 0);
-
+  .AddEntryAction<CardPayment>((sale, cardPayment) => {/* send to processor and apply to sale */ })
+  .AddAutoTransition(toState: SaleState.Complete, condition: sale => sale.Balance == 0)
+  .AddAutoTransition(toState: SaleState.Open, condition: sale => sale.Balance != 0);
 ```
 
 
