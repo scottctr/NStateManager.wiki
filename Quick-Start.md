@@ -161,25 +161,28 @@ Another requirement is to log each time a sale changes state. There are a couple
 _stateMachine.RegisterOnTransitionedEvent((sale, transitionDetails) 
   => Output.WriteLine($"Sale {sale.SaleID} transitioned from {transitionDetails.PreviousState} to {transitionDetails.CurrentState}."));
 ```
-The action for `RegisterOnTransitionedEvent` provides the context (i.e Sale in our case) and the details of the transition that caused the state to transition.
+The action for `RegisterOnTransitionedEvent` provides the context (i.e Sale in our case) and the [details of the transition](https://github.com/scottctr/NStateManager/blob/master/Source/NStateManager/StateTransitionResult.cs) that caused the state to transition.
 
 I'll also mention another area where there's a choice between using the StateMachine and State functionality -- trigger actions. StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
 
-## Use the configured StateMachine
+## Using the state machine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
 ```C#
-public static void AddItem(Sale sale, SaleItem saleItem)
-{ 
-  _stateMachine.FireTrigger(sale, SaleEvent.AddItem, saleItem); 
-}
+//Add an item to a sale
+_stateMachine.FireTrigger(sale, SaleEvent.AddItem, saleItem); 
 
-public static void AddPayment(Sale sale, Payment payment)
-{ 
-  _stateMachine.FireTrigger(sale, SaleEvent.Pay, payment);
-}
+//Add a payment to a sale
+_stateMachine.FireTrigger(sale, SaleEvent.Pay, payment);
+
+//Give the customer their change
+_stateMachine.FireTrigger(sale, SaleEvent.ChangeGiven, payment);
 ```
+`StateMachine.FireTrigger` is how it all comes together. The first parameter is the managed object. The second parameter is the trigger (or event) that's occurring. And the third parameter is the details of the event that's occurring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. 
 
-`StateMachine.FireTrigger` is how it all comes together. The first parameter is the managed object. The second parameter is the trigger (or event) that's occuring. And the third parameter is the details of the event that's occuring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. You'll also see that I've wrapped the FireTrigger calls in methods on a static class to expose the state machine to our application.
+### Testing it out
+I've wrapped all of the code above in a class to make it easier to access. The following test code is based on that code, which you can find here.
+
+I've wrapped the FireTrigger calls in methods on a static class to expose the state machine to our application. You
 
 Now let's create a simple test case and look at the output.
 ```C#
