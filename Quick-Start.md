@@ -224,7 +224,7 @@ The output confirms our configuration meets our requirements:
 That's it. We've created a state machine to manage the sale component of a POS system. I hope it helps you understand how NStateManager can help you to create more elegant solutions. If you still have questions, you can look at the [complete example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console), check out the [rest of the documentation](https://github.com/scottctr/NStateManager/wiki), or ask questions in the [Issues](https://github.com/scottctr/NStateManager/issues) section.
 
 ### Next?
-Want to test your understanding before using in your own project? Try adding some additional functionality to this example:
+Want to test your understanding before using in your own project? Try adding some additional functionality to this example. This will help ensure you understand how NStateManager works and demonstrate how NStateManager can reduce the effort required to adapt to changing requirements.
 - Add ability to cancel a sale, including a Cancelled final state.
 - Add ability to add more items to a sale in lieu of receiving change back.
   * What if new items exceed amount of change due?
