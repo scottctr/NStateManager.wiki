@@ -128,7 +128,7 @@ We've introduced a lot of stuff here that we'll break down, but I want to highli
 
 `AddTriggerAction` tells the state machine what action to perform when a trigger occurs. In the first case above, we define how to handle adding a new item to the sale. `SaleEvent.AddItem` is the trigger for adding an item. We're using a lambda expression as the action to take each time the trigger occurs. Also note that this call to `AddTriggerAction` includes an optional type argument (`TRequest`) of `SaleItem`. Including the type argument requires that later calls to `StateMachine.FireTrigger` for the AddItem event include an instance of a `SaleItem` and also makes that instance of the `SaleItem` available to the action defined here.
 
-The second call to `AddTriggerAction` defines how to handle adding a payment and follows the same pattern as the first one so nothing new here.
+The second call to `AddTriggerAction` defines how to handle adding a payment and follows the same pattern as the first one, so nothing new here.
 
 `AddTransition` defines when to transition to a new state. The first call to `AddTransition` says that when the `SaleEvent.Pay` trigger occurs, the sale should transition to the `ChangeDue` state _if the balance is now less than 0_ (meaning the customer over paid). **Open2ChangeDue** is the name for this transition and **1** is the priority for this transition. More on priority in a moment.
 
