@@ -151,14 +151,14 @@ The call to `AddTransition` here is much like the previous 2 we looked at, but t
 We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
 ### State Machine vs. State Configuration
-Another requirement is to log each time a sale changes states. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
+Another requirement is to log each time a sale changes state. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
 ```C#
 _stateMachine.RegisterOnTransitionedEvent((sale, transitionDetails) 
   => Output.WriteLine($"Sale {sale.SaleID} transitioned from {transitionDetails.PreviousState} to {transitionDetails.CurrentState}."));
 ```
 The action for `RegisterOnTransitionedEvent` provides the context (i.e Sale in our case) and the details of the transition that caused the state to transition.
 
-I'll also mention that StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Use the StateMachine when the same action should be taken regardless of the object's current state.
+I'll also mention another area where there's a choice between using the StateMachine or State functionality is with trigger actions. StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
 
 ## Use the configured StateMachine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
