@@ -46,7 +46,7 @@ _stateMachine.ConfigureState(SaleState.CardProcessing)
   .AddAutoTransition(toState: SaleState.Complete, condition: sale => sale.Balance == 0)
   .AddAutoTransition(toState: SaleState.Open, condition: sale => sale.Balance != 0);
 ```
-
+The key here is that after the CardProcessing state's EntryAction completes, the state will automatically be transitioned to Complete or Open depending on if the card processing was successful and the balance went to 0.
 
 * Dynamically determine the next state
 * final states
