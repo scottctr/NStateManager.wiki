@@ -84,8 +84,8 @@ You can use any IComparable class to represent your states, but we'll use an enu
 ```C#
 public enum SaleState { Open, ChangeDue, Complete }
 ```
-### Triggers
-NStateManager calls the events that may affect state **Triggers** _(I actually interchange the words *event* and *trigger* frequently to mean the same thing)_. Triggers can be virtually any type of class, but we'll use another enum.
+### Trigger Events
+Trigger events are the events that can trigger change in state. NStateManager allows virtually any type of class to be used as a trigger, but we'll use another enum.
 ```C#
 public enum SaleEvent { AddItem, Pay, ChangeGiven }
 ```
