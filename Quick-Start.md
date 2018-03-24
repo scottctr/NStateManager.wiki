@@ -201,20 +201,20 @@ static void Main(string[] args)
 }
 ```
 ```
-**Adding Magazine for $3.00.**
+Adding Magazine for $3.00.
 --> SaleState: Open             Balance: $3.00.
-**Adding Fuel for $10.00.**
+Adding Fuel for $10.00.
 --> SaleState: Open             Balance: $13.00.
-**Adding payment of $10.00.**
+Adding payment of $10.00.
 --> SaleState: Open             Balance: $3.00.
-**Adding payment of $10.00.**
+Adding payment of $10.00.
 --> SaleState: Open             Balance: -$7.00.
-**Sale 1 transitioned from Open to ChangeDue.**
-**Returning change of ($7.00).**
+Sale 1 transitioned from Open to ChangeDue.
+Returning change of ($7.00).
 --> SaleState: ChangeDue        Balance: $0.00.
-**Sale 1 transitioned from ChangeDue to Complete.**
+Sale 1 transitioned from ChangeDue to Complete.
 ```
-The output confirms our configuration was correct:
+The output confirms our configuration meets our requirements:
 1. Added a magazine and fuel to give us a balance of $13.00 and still in the Open state.
 2. Made a payment of $10.00 to bring the balance $3.00 and still in the Open state.
 3. Made a second payment of $10.00 to bring the balance to -$7.00 and the state changed to ChangeDue.
