@@ -148,7 +148,7 @@ Hopefully, this looks somewhat familiar after walking through the Open state, bu
 
 The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't include a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given. This is because I've coded the change logic to always return the exact amount due.
 
-We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, so we won't take action on any triggers or transition to any other states once the sale is completed.
+We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
 ### State Machine vs. State Configuration
 Another requirement is to log each time a sale changes states. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
