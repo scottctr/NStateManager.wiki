@@ -109,7 +109,8 @@ Second, you see there are 2 parameters required by the constructor:
 - `stateMutator` is an action to set the state when it's updated
 
 ### Configure states
-Now that we've created the state machine, let's configure it -- starting with the Open state.
+Now that we've created the state machine, it's time to configure it, but I want to introduce a key state management concept first -- _state and behavior must be interwoven for proper state management and execution of behaviors_. In other words, state is a result of behavior and behavior is frequently based on current state. Because of this, configuring a state includes defining the _behavior_ to take when a trigger occurs (i.e. **trigger action**) and when to **transition** to a new _state_.
+
 ```C#
 _stateMachine.ConfigureState(SaleState.Open)
   .AddTriggerAction<SaleItem>(SaleEvent.AddItem, (sale, saleItem) =>
@@ -125,9 +126,7 @@ _stateMachine.ConfigureState(SaleState.Open)
   .AddTransition(SaleEvent.Pay, SaleState.ChangeDue, sale => sale.Balance < 0, "Open2ChangeDue", priority: 1)
   .AddTransition(SaleEvent.Pay, SaleState.Complete, sale => Math.Abs(sale.Balance) < .005, "Open2Complete", priority: 2);
 ```
-We've introduced a lot of stuff here that we'll break down, but I want to highlight a key state management concept first --  _state and behavior must be interwoven for proper use of either_. In other words, state is a result of behavior and behavior is frequently based on current state. Because of this, you'll see that configuring a state includes defining the _behavior_ to take when a trigger occurs (i.e. **trigger action**) and when to **transition** to a new _state_.
-
-`ConfigureState` is how you add a new state to the state machine. The call to `ConfigureState` returns an implementation of an `IStateConfiguration` that's used to configure the new state. You'll also notice that each `IStateConfiguration` method returns the same state configuration object to provide a fluent interface.
+`ConfigureState` adds a new state to the state machine and returns an implementation of an `IStateConfiguration` that's used to configure the new state. You'll also notice that each `IStateConfiguration` method returns the same state configuration object to provide a fluent interface.
 
 `AddTriggerAction` tells the state machine what action to perform when a trigger occurs. In the first case above, we define how to handle adding a new item to the sale. `SaleEvent.AddItem` is the trigger for adding an item. We're using a lambda expression as the action to take each time the trigger occurs. Also note that this call to `AddTriggerAction` includes an optional type argument (`TRequest`) of `SaleItem`. Including the type argument requires that later calls to `StateMachine.FireTrigger` for the AddItem event include an instance of a `SaleItem` and also makes that instance of the `SaleItem` available to the action defined here.
 
