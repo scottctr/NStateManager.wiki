@@ -99,7 +99,7 @@ _stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
   stateAccessor: (sale) => sale.State,
   stateMutator: (sale, state) => sale.State = state);
 ```
-First, notice the 3 generic types defined with our `StateMachine`
+First, notice the 3 type arguments passed to our `StateMachine`
 1. **Sale** (`T`) is the type of object being managed.
 2. **SaleState** (`TState`) is the IComparable type used for the possible states.
 3. **SaleEvent** (`TTrigger`) is the type used for the triggers (i.e. events) that can lead to a change in state.
