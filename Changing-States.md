@@ -49,7 +49,7 @@ _stateMachine.ConfigureState(SaleState.CardProcessing)
 ```
 The key here is that after the CardProcessing state's EntryAction completes, the state will automatically be transitioned to Complete or Open depending on if the card processing was successful and the balance went to 0. Those automatic transitions are defined with the calls to `IStateConfiguration.AddAutoTransition`.
 ### Automatic state fallback
-ladkjfdljfd
+This is similar to automatic state forwarding, but 
 
 
 * Dynamically determine the next state
