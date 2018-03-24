@@ -146,7 +146,19 @@ _stateMachine.ConfigureState(SaleState.ChangeDue)
 ```
 Hopefully, this looks somewhat familiar after walking through the Open state, but I will highlight a couple of things. Since the only action allowed in the ChangeDue state is `ChangeGiven`, we only have 1 trigger action and 1 transition. The trigger action follows the same pattern as the first 2 we looked at, but I have cheated here and used the Payment class to represent the change details. Since the Payment will have a negative amount, the math works and keeps things a bit simpler for example purposes.
 
-The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't have a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given. This is because I've coded the change logic to always return the exact amount due.
+The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't include a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given. This is because I've coded the change logic to always return the exact amount due.
+
+We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, so we won't take action on any triggers or transition to any other states once the sale is completed.
+
+### State Machine vs. State Configuration
+Another requirement is to log each time a sale changes states. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
+```C#
+_stateMachine.RegisterOnTransitionedEvent((sale, transitionDetails) 
+  => Output.WriteLine($"Sale {sale.SaleID} transitioned from {transitionDetails.PreviousState} to {transitionDetails.CurrentState}."));
+```
+The action for `RegisterOnTransitionedEvent` provides the context (i.e Sale in our case) and the details of the transition that caused the state to transition.
+
+I'll also mention that StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Use the StateMachine when the same action should be taken regardless of the object's current state.
 
 ## Use the configured StateMachine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
