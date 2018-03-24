@@ -227,13 +227,13 @@ That's it. We've created a state machine to manage the sale component of a POS s
 Want to test your understanding before using in your own project? Try adding some additional functionality to this example:
 - Add ability to cancel a sale, including a Cancelled final state.
 - Add ability to add more items to a sale in lieu of receiving change back.
-  -- What if new items exceed amount of change due?
+  * What if new items exceed amount of change due?
 - Delay completing a sale until items, like fuel, are fully delivered to the customer.
-  -- New sale state?
-  -- Item state?
-  -- Can additional items be added to the sale while waiting for delivery?
-  -- What if customers don't pump the amount of fuel purchased?
+  * New sale state?
+  * Item state?
+  * Can additional items be added to the sale while waiting for delivery?
+  * What if customers don't pump the amount of fuel purchased?
 - Ability to return items.
-  -- Does this mean that Complete isn't a final state?
-  -- Update item state when returned to prevent it from being returned multiple times.
-  -- Add a new state to represent a sale executing a return to prevent multiple terminals from refunding simultaneously.
+  * Does this mean that Complete isn't a final state?
+  * Update item state when returned to prevent it from being returned multiple times.
+  * Add a new state to represent a sale executing a return to prevent multiple terminals from refunding simultaneously.
