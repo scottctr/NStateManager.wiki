@@ -15,10 +15,10 @@ Let's jump in. Here are the requirements for managing our sales:
 Side note: Stop and consider how you would implement these requirements before learning how to accomplish them with NStateManager. These requirements are simple to implement, but keep in mind that they are for a simple POS system, possibly just a POC. Obviously, they would change and grow quickly for a production system. How well would your solution adapt to [quickly changing requirements](https://github.com/scottctr/NStateManager/wiki/Quick-Start#next)? This is when you'll be thankful you're using NStateManager! :-)
 
 ## Preliminaries
-Before setting up the state machine, we need to get a few things in place first
-1. Classes to represent our business entities: sale, sale item, and payment.
-2. Something to represent each of the sale's states. 
-3. Something to represent a sale's trigger events.
+Before setting up the state machine, we need to get a few things in place
+1. Classes to represent our business entities: sale, sale item, and payment
+2. Something to represent each of the sale's states
+3. Something to represent a sale's trigger events
 
 ### Sale classes
 Here are some simple sale, sale item, and payment classes that will meet our needs. Feel free to just copy them to your own solution.
