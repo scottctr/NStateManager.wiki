@@ -1,4 +1,6 @@
-Let's create a state machine to manage a sale from a simple point-of-sale (POS) system. Here are our requirements:
+Let's create a state machine to manage a sale from a simple point-of-sale (POS) system. The state machine code is actually quite brief, but we'll take time to explain what's going on to help you use NStateManager for your own projects.
+
+Let's jump in. Here are the requirements for managing our sales:
 
 ![POSv1](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/POSv2.png)
 
@@ -8,6 +10,7 @@ Let's create a state machine to manage a sale from a simple point-of-sale (POS) 
    * move to Complete if the amount is equal to the balance
    * move to ChangeDue if the amount is greater than the balance
 3. When change is given the state moves from ChangeDue to Complete
+4. Log a message each time a sale changes state.
 
 ## Preliminaries
 Before setting up the state machine, we need to get a few things in place first
