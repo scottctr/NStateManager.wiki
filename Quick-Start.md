@@ -12,6 +12,8 @@ Let's jump in. Here are the requirements for managing our sales:
 3. When change is given the state moves from ChangeDue to Complete
 4. Log a message each time a sale changes state.
 
+Side note: You should stop and consider how you would implement these requirements before learning how to accomplish them with NStateManager. These requirements are actually very simple to implement, but keep in mind that these requirements are for a simple POS system we're only using as an introductory example and would likely grow quickly for a production system. How well would your solution adapt to quickly changing requirements?
+
 ## Preliminaries
 Before setting up the state machine, we need to get a few things in place first
 1. Classes to represent our business entities: sale, sale item, and payment.
@@ -134,7 +136,9 @@ The second call to `AddTriggerAction` defines how to handle adding a payment and
 
 `AddTransition` defines when to transition to a new state. The first call to `AddTransition` says that when the `SaleEvent.Pay` trigger occurs, the sale should transition to the `ChangeDue` state if the `condition` is met -- _balance is now less than 0_. "Open2ChangeDue" is the `name` for this transition and "1" is the `priority` for this transition. More on `priority` in a moment.
 
-The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `ChangeDue` if its `condition` is met -- _the balance becomes 0_. The `name` of this transition is "Open2Complete" and the `priority` is "2". Ideally the transition conditions are all mutually exclusive, but NStateManager attempts the transitions in priority as a safety net. It's also important to note that the transition conditions are evaluated after all of the trigger actions.
+The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `ChangeDue` if its `condition` is met -- _the balance becomes 0_. The `name` of this transition is "Open2Complete" and the `priority` is "2". 
+
+Ideally the transition conditions are all mutually exclusive, but NStateManager attempts the transitions in priority order as a safety net -- _stopping when the first transition succeeds_. It's also important to note that the transitions are evaluated after any trigger actions are executed.
 
 That does it for the Open state so let's look at the ChangeDue state.
 ```C#
@@ -150,19 +154,19 @@ Hopefully, this looks somewhat familiar after walking through the Open state, bu
 
 The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't include a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given.
 
-Side Note: We're only using simple transitions in this example. Take some time to explore the [other transition options](https://github.com/scottctr/NStateManager/wiki/Transitioning-to-a-new-state) to see how to best meet your own requirements.
+Side Note: We're only using simple transitions in this example. Take some time to explore the [other transition options](https://github.com/scottctr/NStateManager/wiki/Transitioning-to-a-new-state) to see how to best meet your own requirements. You'll also find that you can define actions to take when entering, leaving, and reentering states.
 
 We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
 ### State Machine vs. State Configuration
-Another requirement is to log each time a sale changes state. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
+Another requirement for our POS system is to log each time a sale changes state. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
 ```C#
-_stateMachine.RegisterOnTransitionedEvent((sale, transitionDetails) 
+_stateMachine.RegisterOnTransitionedAction((sale, transitionDetails) 
   => Output.WriteLine($"Sale {sale.SaleID} transitioned from {transitionDetails.PreviousState} to {transitionDetails.CurrentState}."));
 ```
-The action for `RegisterOnTransitionedEvent` provides the context (i.e Sale in our case) and the [details of the transition](https://github.com/scottctr/NStateManager/blob/master/Source/NStateManager/StateTransitionResult.cs) that caused the state to transition.
+The `action` for `RegisterOnTransitionedAction` provides the context (i.e Sale in our case) and the [details of the transition](https://github.com/scottctr/NStateManager/blob/master/Source/NStateManager/StateTransitionResult.cs) that caused the state to transition.
 
-I'll also mention another area where there's a choice between using the StateMachine and State functionality -- trigger actions. StateMachine has an AddTransitionAction similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
+There's another scenario where there's a choice between using the StateMachine and State functionality -- trigger actions. StateMachine has an `AddTransitionAction` similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
 
 ## Using the state machine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
@@ -176,7 +180,7 @@ _stateMachine.FireTrigger(sale, SaleEvent.Pay, payment);
 //Give the customer their change
 _stateMachine.FireTrigger(sale, SaleEvent.ChangeGiven, payment);
 ```
-`StateMachine.FireTrigger` is how it all comes together. The first parameter is the managed object. The second parameter is the trigger (or event) that's occurring. And the third parameter is the details of the event that's occurring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. 
+`StateMachine.FireTrigger` is how we make use of a state machine . The first parameter is the **context** (i.e object we're managing state for). The second parameter is the trigger (or event) that's occurring. And the third parameter are the details of the event that's occurring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. 
 
 ### Exposing the sale state machine
 I've wrapped all of the code above in a [SaleStateMachine](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/SaleStateMachine.cs) class to make it easier to access. You should review that class to see how all the pieces come together and use it to implement the following test.
