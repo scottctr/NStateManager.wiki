@@ -179,34 +179,47 @@ _stateMachine.FireTrigger(sale, SaleEvent.ChangeGiven, payment);
 ```
 `StateMachine.FireTrigger` is how it all comes together. The first parameter is the managed object. The second parameter is the trigger (or event) that's occurring. And the third parameter is the details of the event that's occurring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. 
 
-### Testing it out
-I've wrapped all of the code above in a class to make it easier to access. The following test code is based on that code, which you can find here.
+### Exposing the sale state machine
+I've wrapped all of the code above in a [SaleStateMachine](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/SaleStateMachine.cs) class to make it easier to access. You should review that class to see how all the pieces come together and use it to implement the following test.
 
-I've wrapped the FireTrigger calls in methods on a static class to expose the state machine to our application. You
-
+### Testing it all out
 Now let's create a simple test case and look at the output.
 ```C#
 static void Main(string[] args)
 {
-  var sale = new Sale();
-  SaleStateMachine.AddItem(sale, new SaleItem("SodaPop", 1.00));
-  SaleStateMachine.AddItem(sale, new SaleItem("Chips", 1.00));
-  SaleStateMachine.AddPayment(sale, new Payment(2.00));
+  var sale = new Sale(saleID: 1);
+  SaleStateMachine.AddItem(sale, new SaleItem("Magazine", price: 3.00));
+  SaleStateMachine.AddItem(sale, new SaleItem("Fuel", price: 10.00));
+  SaleStateMachine.AddPayment(sale, new Payment(amount: 10.00));
+  SaleStateMachine.AddPayment(sale, new Payment(amount: 10.00));
+  SaleStateMachine.ReturnChange(sale, new Payment(amount: -7.00));
   //We should be in Complete state here, so the following actions should be ignored
   SaleStateMachine.AddItem(sale, new SaleItem("Magazine", 3.00));
   SaleStateMachine.AddItem(sale, new SaleItem("Fuel", 10.00));
+
+  System.Console.Read();
 }
 ```
 ```
-SodaPop added for $1.00. Balance $1.00
-Chips added for $1.00. Balance $2.00
-Payment of $2.00 added. Balance $0.00
-Sale is complete
+Adding Magazine for $3.00.
+--> SaleState: Open             Balance: $3.00.
+Adding Fuel for $10.00.
+--> SaleState: Open             Balance: $13.00.
+Adding payment of $10.00.
+--> SaleState: Open             Balance: $3.00.
+Adding payment of $10.00.
+--> SaleState: Open             Balance: -$7.00.
+Sale 1 transitioned from Open to ChangeDue.
+Returning change of ($7.00).
+--> SaleState: ChangeDue        Balance: $0.00.
+Sale 1 transitioned from ChangeDue to Complete.
 ```
 
 The output confirms our configuration was correct:
-1. Added a Soda and chips to give us a balance of $2.00
-2. Made a payment of $2.00 to bring the balance $0
-3. Sale state transitioned to the Complete state
+1. Added a magazine and fuel to give us a balance of $13.00 and still in the Open state.
+2. Made a payment of $10.00 to bring the balance $3.00 and still in the Open state.
+3. Made a second payment of $10.00 to bring the balance to -$7.00 and the state changed to ChangeDue.
+4. Return change of $7.00 to customer to bring the balance to 0 and the state changed to Complete.
+5. The last 2 attempts to add items were ignored since there aren't any trigger actions or transitions defined for the Complete state.
 
-Not all details will be included here, but you can get the complete solution in the [Sale.Console example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console).
+That's it. We've created a state machine to manage the sale component of a POS system. I hope it helps you understand how NStateManager can help you to create more elegant solutions. If you still have questions, you can look at the [complete example](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console), check out the [rest of the documentation](https://github.com/scottctr/NStateManager/wiki), or ask questions in the [Issues](https://github.com/scottctr/NStateManager/issues) section.
