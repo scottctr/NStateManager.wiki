@@ -158,7 +158,7 @@ The call to `AddTransition` here is much like the previous 2 we looked at, but t
 
 Side Note: We're only using simple transitions in this example. Take some time to explore the [other transition options](https://github.com/scottctr/NStateManager/wiki/Changing-States) to see how to best meet your own requirements. You'll also find that you can define actions to take when entering, leaving, and reentering states.
 
-We haven't configured the `Completed` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
+We haven't configured the `Complete` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
 ### State Machine vs. State Configuration
 Another requirement for our POS system is to log each time a sale changes state. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to handle all state transitions across the whole state machine.
