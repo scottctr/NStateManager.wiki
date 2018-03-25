@@ -7,7 +7,7 @@ _stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
    stateMutator: (sale, state) => sale.State = state);
 ```
 ## Basic state transitions
-Let's see how to transition the sale from the Open state to the Complete state when a customer pays
+As an example, let's see how to transition a sale from the Open state to the Complete state when a customer pays
 ```C#
 _stateMachine.ConfigureState(SaleState.Open)
   .AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete);
