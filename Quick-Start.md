@@ -104,9 +104,9 @@ _stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
   stateMutator: (sale, state) => sale.State = state);
 ```
 First, notice the 3 type arguments passed to our `StateMachine`
-1. **Sale** (`T`) is the type of object being managed.
-2. **SaleState** (`TState`) is the IComparable type used for the possible states.
-3. **SaleEvent** (`TTrigger`) is the type used for the triggers (i.e. events) that can lead to a change in state.
+1. **Sale** is the type argument (`T`) defining the context for our state machine.
+2. **SaleState** is the type argument (`TState`) defining the IComparable type used for the possible states.
+3. **SaleEvent** is the type argument (`TTrigger`) defining the type used for the triggers (i.e. events).
 
 Second, you see there are 2 parameters required by the constructor:
 - `stateAccessor` is a function to get the current state of an object
