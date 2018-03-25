@@ -49,7 +49,9 @@ _stateMachine.ConfigureState(SaleState.CardProcessing)
 ```
 The key here is that after the CardProcessing state's EntryAction completes, the state will automatically be transitioned to Complete or Open depending on if the card processing was successful and the balance went to 0. Those automatic transitions are defined with the calls to `IStateConfiguration.AddAutoTransition`.
 ### Automatic state fallback
-This is similar to automatic state forwarding, but 
+This is similar to automatic state forwarding, but it falls back to the previous state instead of advancing to a new state. Let's use a different context for this example. Assume we're managing a character for a game. Our character can walk, run, and jump. When the character is walking and finds a puddle, we want it to jump over the puddle and then continue walking
+```C#
+```
 
 
 * Dynamically determine the next state
