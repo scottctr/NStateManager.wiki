@@ -113,7 +113,7 @@ Second, you see there are 2 parameters required by the constructor:
 - `stateMutator` is an action to set the state when it needs to be updated.
 
 ### Configure states
-Now that we've created the state machine, it's time to configure it, but first a key state management concept that should help understand what we're doing -- _state and behavior must be interwoven for proper state management and execution of behaviors_. In other words, state is a result of behavior and behavior is frequently based on current state. Because of this, configuring a state includes defining the _behavior_ to take when a trigger occurs (i.e. **trigger action**) and when to **transition** to a new _state_.
+Now that we've created the state machine, it's time to configure the states, but first a key state management concept that should help understand what we're doing -- _state and behavior must be interwoven for proper state management and execution of behaviors_. In other words, state is a result of behavior and behavior is frequently based on current state. Because of this, configuring a state includes defining the _behavior_ to take when a trigger occurs (i.e. **trigger action**) and when to **transition** to a new _state_.
 
 ```C#
 _stateMachine.ConfigureState(SaleState.Open)
