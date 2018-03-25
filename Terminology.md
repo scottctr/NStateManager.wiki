@@ -50,7 +50,11 @@ _stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
 ### Trigger  
 Logically, a trigger is something that causes a change. In practice, NStateManager uses event, trigger, and trigger event  interchangeably to mean something that can initiate an action or cause a state change.
 ### Trigger action  
-
+A trigger action is an action that's taken when a trigger occurs. In the following example, we're defining the action to take when a payment is made while in the Open state.
+```C#
+_stateMachine.ConfigureState(SaleState.Open)
+  .AddTriggerAction<Payment>(SaleEvent.Pay, (sale, payment) => {/* process payment */};
+```
 ### Trigger event  
 Logically, a trigger event is an event that can trigger an action or state change. In practice, NStateManager uses event, trigger, and trigger event  interchangeably to mean something that can initiate an action or cause a state change.
 ### TTrigger  
