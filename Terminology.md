@@ -1,5 +1,7 @@
 ### Accessor  
 NStateManager requires a state accessor function when instantiating a new state machine. This is simply a means for the state machine to find out the current state.
+### Condition
+In the context of NStateManager, conditions are functions that return a Boolean to determine if an action or state change should occur.
 ### Context  
 Context is essentially the thing you're using NStateManager to manage the state of. It's defined by the argument passed into the StateMachine's T type parameter. In the following example, Sale is the context.
 ```C#
