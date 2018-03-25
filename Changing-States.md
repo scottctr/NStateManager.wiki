@@ -16,7 +16,7 @@ _stateMachine.ConfigureState(SaleState.Open)
 * `IStateConfiguration.AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete)` tells the state machine to transition the sale to the `toState` (SaleState.Complete) when the `trigger` (SaleEvent.Pay) is fired.
 
 ## Conditional state transitions
-In many cases, you'll need to check some condition before allowing the state to change. `addTransition` includes a `condition` parameter that takes a function returning a Boolean value for this purpose. To demonstrate, let's add a condition to the previous transition that the sale's balance must be 0 before allowing it to move to the Complete state.
+In many cases, you'll need to check some condition before allowing the state to change. `addTransition` includes a `condition` parameter that takes a function returning a Boolean value for this purpose. To demonstrate, let's add a condition to the previous transition that verifies the sale's balance is 0 before allowing it to move to the Complete state.
 ```C#
 .AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete, condition: sale.Balance == 0);
 ```
