@@ -21,7 +21,7 @@ In many cases, you'll need to check some condition before allowing the state to 
 .AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete, condition: sale.Balance == 0);
 ```
 ## Other optional parameters
-`AddTransition` includes a couple more additional parameters.
+`AddTransition`, as well as similar methods used to add more complex transitions (see below), include a couple more additional parameters.
 ### Name
 **name** is any name you want to assign to the transition. The name is included with the `StateTransitionResult` that's returned from `StateMachine.FireTrigger` and in the `StateMachine.RegisterOnTransitionedAction` action. Knowing this can be important when there are multiple transitions with the same `toState`.
 ### Priority
