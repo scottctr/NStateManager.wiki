@@ -182,7 +182,7 @@ _stateMachine.FireTrigger(sale, SaleEvent.Pay, payment);
 //Give the customer their change
 _stateMachine.FireTrigger(sale, SaleEvent.ChangeGiven, payment);
 ```
-`StateMachine.FireTrigger` is how we make use of a state machine . The first parameter is the [context](https://github.com/scottctr/NStateManager/wiki/Terminology#context). The second parameter is the trigger that's occurring. And the third parameter is the details of the event that's occurring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. 
+`StateMachine.FireTrigger` is how we make use of a state machine . The first parameter is the [context](https://github.com/scottctr/NStateManager/wiki/Terminology#context). The second parameter is the [trigger](https://github.com/scottctr/NStateManager/wiki/Terminology#trigger) that's occurring. And the third parameter is the details of the event that's occurring. Note that you will not use the third parameter if you didn't define a parameter type (`TRequest`) on the associated call to `AddTriggerAction`. 
 
 ### Exposing the sale state machine
 I've wrapped all of the code above in a [SaleStateMachine](https://github.com/scottctr/NStateManager/blob/master/Examples/NStateManager.Example.Sale.Console/SaleStateMachine.cs) class to make it easier to access. You should review that class to see how all the pieces come together and use it to implement the following test.
