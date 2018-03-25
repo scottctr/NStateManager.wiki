@@ -87,7 +87,7 @@ State is the condition something is in at a particular time. In our POS system, 
 public enum SaleState { Open, ChangeDue, Complete }
 ```
 ### Trigger Events
-Trigger events are the events that can trigger an action and change in state. Our solution will define actions to take when requests are made to add an item, make a payment, or return change. The result of those actions may also lead to a change in state.
+[Trigger events](https://github.com/scottctr/NStateManager/wiki/Terminology#trigger-event) are the events that can trigger an action and/or change in state. Our solution will define actions to take when requests are made to add an item, make a payment, or return change. The result of those actions may also lead to a change in state.
 
 NStateManager allows virtually any type of class to be used as a trigger, but we'll use another enum.
 ```C#
