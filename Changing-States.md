@@ -28,12 +28,11 @@ In many cases, you'll need to check some condition before allowing the state to 
 **priority** determines the order in which transitions should be executed within each state configuration. Priority isn't required because the transition conditions should all be mutually exclusive, but it's available as a safety net since NStateManager executes the transitions sequentially and stops when the first one is successful. You may also be able to prioritize your transitions to increase performance if you give the most likely transitions a lower priority and the most expensive transitions a higher priority.
 
 ## Automatic state transitions
-*** COMING SOON: There are a couple of missing pieces here before it'll be ready for prime time. *** 
+*** COMING SOON: There are a couple of missing pieces here before it'll be ready for prime time so consider all the information in this section a preview. *** 
 
-You may have scenarios where you want to
-1. Change to a temporary state
-2. Execute an action
-3. Move to a new state when the action is complete
+The key to these scenarios is that you need to change states without a trigger outside of the state machine. Some examples:
+1. After landing on a state, you figure out the state isn't required for the current context so you need to move on to the next state.
+2. You need to execute an action and then move to a new state when the action is complete
 
 The new state can be advancing to a new state or falling back to the state you were in before the temporary state.
 ### Automatic state forward
