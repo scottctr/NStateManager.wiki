@@ -39,16 +39,6 @@ public class Payment
 _stateMachine.ConfigureState(SaleState.Open)
   .AddTriggerAction<Payment>(SaleEvent.Pay, (sale, payment) => {/* process payment */};
 ```
-### TState  
-TState is another generic type parameter name. NStateManager requires a TState argument for the type used for the possible states. In the following example, TState is SaleState. 
-```C#
-public enum SaleEvent { AddItem, Pay, ChangeGiven }
-public enum SaleState { Open, ChangeDue, Complete }
-
-_stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
-                stateAccessor: (sale) => sale.State
-                ,stateMutator: (sale, state) => sale.State = state);
-```
 ### Trigger  
 Logically, a trigger is something that causes a change. In practice, NStateManager uses event, trigger, and trigger event  interchangeably to mean something that can initiate an action or cause a state change.
 ### Trigger action  
@@ -59,6 +49,16 @@ _stateMachine.ConfigureState(SaleState.Open)
 ```
 ### Trigger event  
 Logically, a trigger event is an event that can trigger an action or state change. In practice, NStateManager uses event, trigger, and trigger event  interchangeably to mean something that can initiate an action or cause a state change.
+### TState  
+TState is another generic type parameter name. NStateManager requires a TState argument for the type used for the possible states. In the following example, TState is SaleState. 
+```C#
+public enum SaleEvent { AddItem, Pay, ChangeGiven }
+public enum SaleState { Open, ChangeDue, Complete }
+
+_stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
+                stateAccessor: (sale) => sale.State
+                ,stateMutator: (sale, state) => sale.State = state);
+```
 ### TTrigger  
 TTrigger is another generic type parameter name. NStateManager requires a TTrigger argument for the type used for the possible triggers. In the following example, TTrigger is SaleEvent. 
 ```C#
