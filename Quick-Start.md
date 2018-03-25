@@ -82,7 +82,7 @@ public class Payment
 }
 ```
 ### States
-You can use any IComparable class to represent your states, but we'll use an enum.
+State is the condition something is in at a particular time. In our POS system, the states (Open, ChangeDue, Complete) determine what happens when items and payments are added. You can use any IComparable class to represent your states, but we'll use an enum.
 ```C#
 public enum SaleState { Open, ChangeDue, Complete }
 ```
