@@ -28,33 +28,17 @@ In many cases, you'll need to check some condition before allowing the state to 
 **priority** determines the order in which transitions should be executed within each state configuration. Priority isn't required because the transition conditions should all be mutually exclusive, but it's available as a safety net since NStateManager executes the transitions sequentially and stops when the first one is successful. You may also be able to prioritize your transitions to increase performance if you give the most likely transitions a lower priority and the most expensive transitions a higher priority.
 
 ## Automatic state transitions
-There are a couple of scenarios where you may want state to change that doesn't require a new trigger event.
+*** COMING SOON: There are a couple of missing pieces here before it'll be ready for prime time. *** 
+
+You may have scenarios where you want to
+1. Change to a temporary state
+2. Execute an action
+3. Move to a new state when the action is complete
+
+The new state can be advancing to a new state or falling back to the state you were in before the temporary state.
 ### Automatic state forward
-Sticking with our sales example, we could have a CardProcessing state that automatically transitions to Complete if the card payment is approved. Let's update our sale events and states and see what that might look like.
-```C#
-public enum SaleEvent { AddItem, CashPayment, CardPayment, ChangeGiven }
-public enum SaleState { Open, CardProcessing, ChangeDue, Complete }
-
-//Configure the Open state to transition to the CardProcessing state when a CardPayment is received
-_stateMachine.ConfigureState(SaleState.Open)
-  .AddTransition<CardPayment>(trigger: SaleEvent.CardPayment, toState: SaleState.CardProcessing);
-
-//Configure the CardProcessing state to send the card payment to the processor and then transition to
-//...Complete state if the card payment was successful and Balance is now 0
-//...back to Open state if card payment wasn't success
-_stateMachine.ConfigureState(SaleState.CardProcessing)
-  .AddEntryAction<CardPayment>((sale, cardPayment) => {/* send to processor and apply to sale */ })
-  .AddAutoTransition(toState: SaleState.Complete, condition: sale => sale.Balance == 0)
-  .AddAutoTransition(toState: SaleState.Open, condition: sale => sale.Balance != 0);
-```
-The key here is that after the CardProcessing state's EntryAction completes, the state will automatically be transitioned to Complete or Open depending on if the card processing was successful and the balance went to 0. Those automatic transitions are defined with the calls to `IStateConfiguration.AddAutoTransition`.
+TODO
 ### Automatic state fallback
-This is similar to automatic state forwarding, but it falls back to the previous state instead of advancing to a new state. Let's use a different context for this example. Assume we're managing a character for a game. Our character can walk, run, and jump. When the character is walking and finds a puddle, we want it to jump over the puddle and then continue walking
-```C#
-```
+TODO
 
-
-* Dynamically determine the next state
-* final states
-* optional parameters
 ### Dynamically selecting the next state
