@@ -104,13 +104,13 @@ _stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
   stateMutator: (sale, state) => sale.State = state);
 ```
 First, notice the 3 type arguments passed to our `StateMachine`
-1. **Sale** is the type argument (`T`) defining the context for our state machine.
+1. **Sale** is the type argument (`T`) defining the [context](https://github.com/scottctr/NStateManager/wiki/Terminology#context) for our state machine.
 2. **SaleState** is the type argument (`TState`) defining the IComparable type used for the possible states.
 3. **SaleEvent** is the type argument (`TTrigger`) defining the type used for the triggers (i.e. events).
 
 Second, you see there are 2 parameters required by the constructor:
-- `stateAccessor` is a function to get the current state of an object
-- `stateMutator` is an action to set the state when it's updated
+- `stateAccessor` is a function to get the current state of the Sale being processed.
+- `stateMutator` is an action to set the state when it needs to be updated.
 
 ### Configure states
 Now that we've created the state machine, it's time to configure it, but I want to introduce a key state management concept first -- _state and behavior must be interwoven for proper state management and execution of behaviors_. In other words, state is a result of behavior and behavior is frequently based on current state. Because of this, configuring a state includes defining the _behavior_ to take when a trigger occurs (i.e. **trigger action**) and when to **transition** to a new _state_.
