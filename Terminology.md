@@ -1,12 +1,23 @@
 ###Accessor  
+
 ###Context  
+
 ###Event  
+
 ###Mutator  
+
 ###State  
-###T
+
+###T  
+
 ###TRequest  
-###TState
+
+###TState  
+
 ###Trigger  
+
 ###Trigger action  
+
 ###Trigger event  
-###TTrigger
+
+###TTrigger  
