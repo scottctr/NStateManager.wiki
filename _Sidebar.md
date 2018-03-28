@@ -1,5 +1,5 @@
 [Home](https://github.com/scottctr/NStateManager/wiki)  
 [Terminology](https://github.com/scottctr/NStateManager/wiki/Terminology)  
 [Quick Start](https://github.com/scottctr/NStateManager/wiki/Quick-Start)  
-[Changing States](https://github.com/scottctr/NStateManager/wiki/Changing-States)
+[Changing States](https://github.com/scottctr/NStateManager/wiki/Changing-States)  
 [Actions When Entering / Exiting States](https://github.com/scottctr/NStateManager/wiki/Actions-When-Entering-or-Exiting-States)
