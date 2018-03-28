@@ -1,11 +1,4 @@
 State transitions are defined when configuring states. For each state, you define the conditions under which the context should move to another state. Any final states, will not define any state transitions since, by definition, there won't be any additional state transitions from final states.
-
-We'll use this sale state machine for most of the state transition examples.
-```C#
-_stateMachine = new StateMachine<Sale, SaleState, SaleEvent>(
-   stateAccessor: (sale) => sale.State,
-   stateMutator: (sale, state) => sale.State = state);
-```
 ## Basic state transitions
 As an example, let's see how to transition a sale from the Open state to the Complete state when a customer pays
 ```C#
