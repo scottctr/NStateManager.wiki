@@ -23,5 +23,5 @@ _stateMachine
   .AddTriggerAction(SaleEvent.SaleCancelled, SendCancelNotification);
 ```
 ## Relationship to Transition Conditions
-It's important to understand that trigger actions execute before any transition conditions are evaluated. This means that if I'm managing a bank account, the Deposit trigger action will execute before the condition to reach Gold status.
+It's important to understand that trigger actions execute before any transition conditions are evaluated. This means that if I'm managing a bank account, the Deposit trigger action will execute before the condition to reach Gold status so the condition can use the balance after the deposit was applied to the account.
 
