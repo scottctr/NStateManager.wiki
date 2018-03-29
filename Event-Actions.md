@@ -1,4 +1,4 @@
-You can configure your states to execute an action when an event occurs. Managing your actions through NStateManager will help manage the association between behavior and state in your solution. 
+You can configure your states to execute an action when an event occurs. Executing your actions through NStateManager will help manage the association between behavior and state in your solution. 
 
 Here's an example of sending a notification when a sale is cancelled in the Open state.
 ```C#
@@ -22,8 +22,6 @@ What if you want to take the same action for a trigger across all of your states
 _stateMachine
   .AddTriggerAction(SaleEvent.SaleCancelled, SendCancelNotification);
 ```
+## Relationship to Transition Conditions
+It's important to understand that trigger actions execute before any transition conditions are evaluated. This means that if I'm managing a bank account, the Deposit trigger action will execute before the condition to reach Gold status.
 
-TODO: Trigger actions executed before transition conditions evaluated
-
-
-Anytime vs single state
