@@ -3,4 +3,5 @@
 [Quick Start](https://github.com/scottctr/NStateManager/wiki/Quick-Start)  
 [Changing States](https://github.com/scottctr/NStateManager/wiki/Changing-States)  
 [State Change Actions](https://github.com/scottctr/NStateManager/wiki/State-Change-Actions)  
-[Event Actions](https://github.com/scottctr/NStateManager/wiki/Event-Actions)
+[Event Actions](https://github.com/scottctr/NStateManager/wiki/Event-Actions)  
+[Async/Await Support](https://github.com/scottctr/NStateManager/wiki/Async-Await-Support)
