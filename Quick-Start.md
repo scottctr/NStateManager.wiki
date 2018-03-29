@@ -168,7 +168,7 @@ _stateMachine.RegisterOnTransitionedAction((sale, transitionDetails)
 ```
 The `action` for `RegisterOnTransitionedAction` provides the context (i.e Sale in our case) and the [details of the transition](https://github.com/scottctr/NStateManager/blob/master/Source/NStateManager/StateTransitionResult.cs) that caused the state to transition.
 
-There's another scenario where there's a choice between using the StateMachine and State functionality -- trigger actions. StateMachine has an `AddTransitionAction` similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
+There's another scenario where there's a choice between using the StateMachine and State functionality -- [event actions](https://github.com/scottctr/NStateManager/wiki/Event-Actions). StateMachine has an `AddTransitionAction` similar to the one used above for the state configurations. Our actions were state-specific, but if we wanted to use similar actions for triggers in any state, we could use the `StateMachine.AddTransactionAction` to prevent duplicating code.
 
 ## Using the state machine
 Our state machine is fully configured for our current requirements, so let's see how to use it.
