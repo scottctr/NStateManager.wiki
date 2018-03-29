@@ -2,4 +2,5 @@
 [Terminology](https://github.com/scottctr/NStateManager/wiki/Terminology)  
 [Quick Start](https://github.com/scottctr/NStateManager/wiki/Quick-Start)  
 [Changing States](https://github.com/scottctr/NStateManager/wiki/Changing-States)  
-[State Change Actions](https://github.com/scottctr/NStateManager/wiki/State-Change-Actions)
+[State Change Actions](https://github.com/scottctr/NStateManager/wiki/State-Change-Actions)  
+[Event Actions](https://github.com/scottctr/NStateManager/wiki/Event-Actions)
