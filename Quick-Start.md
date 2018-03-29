@@ -161,7 +161,7 @@ Side Note: We're only using simple transitions in this example. Take some time t
 We haven't configured the `Complete` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
 ### State Machine vs. State Configuration
-Another requirement for our POS system is to log each time a sale changes state. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters a new state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to log all state transitions across the whole state machine.
+Another requirement for our POS system is to log each time a sale changes state. There are a couple of options to address this. We could use the `IStateConfiguration.AddEntryAction` to log each time a sale enters the given state, but that would require duplicating code for each state. The better option is to use `StateMachine.RegisterOnTransitionedEvent` to log all state transitions across the whole state machine.
 ```C#
 _stateMachine.RegisterOnTransitionedAction((sale, transitionDetails) 
   => Output.WriteLine($"Sale {sale.SaleID} transitioned from {transitionDetails.PreviousState} to {transitionDetails.CurrentState}."));
