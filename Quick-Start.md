@@ -156,7 +156,7 @@ Hopefully, this looks somewhat familiar after walking through the Open state, bu
 
 The call to `AddTransition` here is much like the previous 2 we looked at, but there is one significant difference -- it doesn't include a condition. This means that a sale in the ChangeDue state will always go to Complete when change is given.
 
-Side Note: We're only using simple transitions in this example. Take some time to explore the [other transition options](https://github.com/scottctr/NStateManager/wiki/Changing-States) to see how to best meet your own requirements. You'll also find that you can define actions to take when [entering and exiting states]https://github.com/scottctr/NStateManager/wiki/Actions-When-Entering-or-Exiting-States).
+Side Note: We're only using simple transitions in this example. Take some time to explore the [other transition options](https://github.com/scottctr/NStateManager/wiki/Changing-States) to see how to best meet your own requirements. You'll also find that you can define actions to take when [entering and exiting states](https://github.com/scottctr/NStateManager/wiki/Actions-When-Entering---Exiting-States).
 
 We haven't configured the `Complete` state, but we actually don't need to. Since `Complete` is a final state, we won't take action on any triggers or transition to any other states once the sale is completed.
 
