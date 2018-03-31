@@ -9,4 +9,4 @@ TODO
 ## FireTrigger Reentrancy
 Be aware that NStateManager doesn't protect your code from simultaneous calls to FireTrigger. In other words, calling FireTrigger starts evaluating the trigger actions and transition conditions _immediately_ -- they don't wait for previous calls to FireTrigger to complete first. 
 
-If this is a concern for your projects, please share your thoughts [here](https://github.com/scottctr/NStateManager/issues/12).
+If multiple calls to FireTrigger is a concern for your projects, please share your thoughts [here](https://github.com/scottctr/NStateManager/issues/12).
