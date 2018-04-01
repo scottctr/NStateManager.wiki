@@ -2,10 +2,10 @@ State transitions are defined when configuring states. For each state, you defin
 ## Basic state transitions
 As an example, let's see how to transition a sale from the Open state to the Complete state when a customer pays
 ```C#
-_stateMachine.ConfigureState(SaleState.Open)
+stateMachine.ConfigureState(SaleState.Open)
   .AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete);
 ```
-* `_stateMachine.ConfigureState(SaleState.Open)` creates the Open state and returns an `IStateConfiguration`.
+* `stateMachine.ConfigureState(SaleState.Open)` creates the Open state and returns an `IStateConfiguration`.
 * `IStateConfiguration.AddTransition(trigger: SaleEvent.Pay, toState: SaleState.Complete)` tells the state machine to transition the sale to the `toState` (SaleState.Complete) when the `trigger` (SaleEvent.Pay) is fired.
 
 ## Conditional state transitions
