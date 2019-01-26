@@ -16,7 +16,7 @@ In many cases you'll need to check some condition before allowing the state to c
 ## Other optional parameters
 `AddTransition`, as well as similar methods used to add more complex transitions (see below), include a couple more optional parameters.
 
-**name** is any name you want to assign to a state transition. The name is included with the `StateTransitionResult` that's returned from `StateMachine.FireTrigger` and in the `StateMachine.RegisterOnTransitionedAction` action. Knowing this can be important when there are multiple transitions lead to the same state.
+**name** is any name you want to assign to a state transition. The name is included with the `StateTransitionResult` that's returned from `StateMachine.FireTrigger` and in the `StateMachine.RegisterOnTransitionedAction` action. Knowing this can be important when there are multiple transitions that lead to the same state.
 
 **priority** determines the order in which transitions should be evaluated when `FireTrigger` is called. Priority isn't required because the transition conditions should all be mutually exclusive, but it's available as a safety net since NStateManager evaluates the transitions sequentially and stops when the first one is successful. You may also be able to prioritize your transitions to increase performance if you give the most likely transitions a lower priority and the most expensive transitions a higher priority.
 ## Automatic state transitions
