@@ -138,7 +138,7 @@ The second call to `AddTriggerAction` defines how to handle adding a payment and
 
 `AddTransition` defines when to transition to a new state. The first call to `AddTransition` says that when the `SaleEvent.Pay` trigger occurs, the sale should transition to the `ChangeDue` state if the `condition` is met -- _balance is now less than 0_. "Open2ChangeDue" is the `name` for this transition and "1" is the `priority` for this transition. More on `priority` in a moment.
 
-The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `ChangeDue` if its `condition` is met -- _the balance becomes 0_. The `name` of this transition is "Open2Complete" and the `priority` is "2". 
+The second call to `AddTransition` defines another possible transition for the `SaleEvent.Pay` trigger, but here the sale transitions to `Complete` if its `condition` is met -- _the balance becomes 0_. The `name` of this transition is "Open2Complete" and the `priority` is "2". 
 
 Ideally the transition conditions are all mutually exclusive, but NStateManager attempts the transitions in priority order as a safety net -- _stopping when the first transition succeeds_. It's also important to note that the transitions are evaluated after any trigger actions are executed.
 
