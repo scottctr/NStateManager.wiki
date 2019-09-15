@@ -32,6 +32,6 @@ TODO
 ### Automatic state fallback
 TODO
 ## Dynamic transitions
-In some scenarios, you may not know the state you need to transition to. For instance, when a customer pays with a credit card, we may go into a `PaymentProcessing` state but we may not know the next state until we get the response from the credit card processor. If the payment succeeds, we could go to a `Paid` status, but if processing fails we might go to a `PaymentFailed` status.
+In some scenarios, you may not know the state you need to transition to until run time. For instance, when a customer pays with a credit card, we may go into a `PaymentProcessing` state but we may not know the next state until we get the response from the credit card processor. If the payment succeeds, we could go to a `Paid` status, but if processing fails we might go to a `PaymentFailed` status.
 
-`AddDynamicTransition` and `AddAutoDynamicTransition` are used to define dynamic transitions. Each of these requires a function that returns the state to return to.
+`AddDynamicTransition` and `AddAutoDynamicTransition` are used to define dynamic transitions. Each of these requires a function that returns the state to transition to.
