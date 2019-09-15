@@ -19,9 +19,6 @@ In many cases you'll need to check some condition before allowing the state to c
 **name** is any name you want to assign to a state transition. The name is included with the `StateTransitionResult` that's returned from `StateMachine.FireTrigger` and in the `StateMachine.RegisterOnTransitionedAction` action. Knowing this can be important when there are multiple transitions that lead to the same state.
 
 **priority** determines the order in which transitions should be evaluated when `FireTrigger` is called. Priority isn't required because the transition conditions should all be mutually exclusive, but it's available as a safety net since NStateManager evaluates the transitions sequentially and stops when the first one is successful. You may also be able to prioritize your transitions to increase performance if you give the most likely transitions a lower priority and the most expensive transitions a higher priority.
-## Dynamic transitions
-In some scenarios, you may not know the state you need to transition to. For instance, when a customer pays with a credit card, we may go into a `PaymentProcessing` state but we may not know the next state until we get the response from the credit card processor. If the payment succeeds, we could go to a `Paid` status, but if processing fails we might go to a `PaymentFailed` status.
-
 ## Automatic state transitions
 *** _**COMING SOON: There are a couple of missing pieces here before it'll be ready for prime time so consider all the information in this section a preview.**_ *** 
 
@@ -34,3 +31,7 @@ The new state can be advancing to a new state or falling back to the state you w
 TODO
 ### Automatic state fallback
 TODO
+## Dynamic transitions
+In some scenarios, you may not know the state you need to transition to. For instance, when a customer pays with a credit card, we may go into a `PaymentProcessing` state but we may not know the next state until we get the response from the credit card processor. If the payment succeeds, we could go to a `Paid` status, but if processing fails we might go to a `PaymentFailed` status.
+
+`AddDynamicTransition` and `AddAutoDynamicTransition` are used to define dynamic transitions. Each of these requires a function that returns the state to return to.
